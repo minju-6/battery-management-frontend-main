@@ -1,0 +1,43 @@
+/* notosans */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+
+/* pretendard */
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css");
+
+
+@font-face {
+	font-family: 'PretendardGov';
+	font-weight: 400;
+	font-display: swap;
+	src: local('PretendardGOV-Regular'), url(../fonts/PretendardGOV-Regular.subset.woff) format('woff');
+}
+
+@font-face {
+	font-family: 'PretendardGov';
+	font-weight: 700;
+	font-display: swap;
+	src: local('PretendardGOV-Bold'), url(../fonts/PretendardGOV-Bold.subset.woff) format('woff');}
+    
+
+html, body {
+    font-family: "PretendardGOV", sans-serif;
+    line-height: 1.5;
+	overflow: hidden;
+	scroll-behavior: smooth;
+}
+a{cursor: pointer; }
+
+
+
+
+/* scroollbar */
+::-webkit-scrollbar { width: 10px; height: 6px; } 
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment { display: block; height: 3px; } 
+::-webkit-scrollbar-track { background: hsl(0, 0%, 96%); -webkit-border-radius: 5px; border-radius: 5px; -webkit-box-shadow: inset 0 0 4px #eee; } 
+::-webkit-scrollbar-thumb { height: 50px; width: 50px; background: #d2d2d2; -webkit-border-radius: 8px; border-radius: 8px; -webkit-box-shadow: inset 0 0 4px rgba(41, 41, 41, 0.1); border: 0; } 
+
+
+

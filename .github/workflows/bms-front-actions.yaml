@@ -1,0 +1,42 @@
+name: Build and Deploy NextJS Docker Image
+
+on:
+  push:
+    branches: [ devops ]
+#  pull_request:
+#    branches: [ main ]
+
+env:
+  NCR_REGISTRY: things-first-registry.kr.ncr.ntruss.com
+  NCR_REPOSITORY: bms-frontend-repo
+  IMAGE_NAME: bms-frontend
+  HOST_URL: "http://bms-backend:20000"
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.NCR_REGISTRY }}
+          username: ${{ secrets.NCR_ACCESS_KEY }}
+          password: ${{ secrets.NCR_SECRET_KEY }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: true
+          #          tags: your-dockerhub-username/your-repo-name:latest
+          tags: |
+            ${{ env.NCR_REGISTRY }}/${{ env.NCR_REPOSITORY }}/${{ env.IMAGE_NAME }}:latest
+            ${{ env.NCR_REGISTRY }}/${{ env.NCR_REPOSITORY }}/${{ env.IMAGE_NAME }}:${{ github.run_number}}
+          build-args: |
+            NEXT_PUBLIC_HOST_URL=${{ vars.BACKEND_HOST_URL }}
